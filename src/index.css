@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige-50: #faf7f4;
+  --color-beige-100: #f5f0eb;
+  --color-beige-200: #e8e2db;
+  --color-beige-300: #d5cec5;
+  --color-player-1: #3b82f6;
+  --color-player-1-bg: #dbeafe;
+  --color-player-1-text: #1e40af;
+  --color-player-1-border: #93c5fd;
+  --color-player-2: #10b981;
+  --color-player-2-bg: #d1fae5;
+  --color-player-2-text: #065f46;
+  --color-player-2-border: #6ee7b7;
+  --color-player-3: #f59e0b;
+  --color-player-3-bg: #fef3c7;
+  --color-player-3-text: #92400e;
+  --color-player-3-border: #fcd34d;
+  --color-player-4: #ec4899;
+  --color-player-4-bg: #fce7f3;
+  --color-player-4-text: #9d174d;
+  --color-player-4-border: #f9a8d4;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--color-beige-50) 0%, var(--color-beige-100) 100%);
+    min-height: 100vh;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+}
+
+@keyframes countdown {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-grow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-shake { animation: shake 0.4s ease; }
+.animate-countdown { animation: countdown 3s linear forwards; }
+.animate-pop { animation: pop-in 0.4s ease; }
+.animate-pulse-grow { animation: pulse-grow 1.5s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.4s ease; }
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
